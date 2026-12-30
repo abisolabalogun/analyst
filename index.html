@@ -392,6 +392,7 @@ footer{line-height:1.9}
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_captcha" value="false">
       <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
       <label>Your name<input type="text" name="name" required placeholder="Full name"></label>
       <label>Your email<input type="email" name="email" required placeholder="you@example.com"></label>
       <label>Subject<input type="text" name="subject" placeholder="What is this about?"></label>
@@ -965,14 +966,21 @@ renderCards();
 const T=['Healthtech Business Analyst','Turning requirements into results','Project delivery, done clearly','Data that drives decisions'];let i=0;const r=document.getElementById('rot');
 setInterval(()=>{r.style.opacity=0;setTimeout(()=>{i=(i+1)%T.length;r.textContent=T[i];r.style.opacity=1},400)},3200);
 
-/* ---------- contact form -> email (FormSubmit) ---------- */
+/* ---------- contact form -> email (Formspree) ----------
+   ONE-TIME SETUP: 1) sign up free at formspree.io with bsawlahbalo@gmail.com
+                   2) click "New form", name it "Portfolio", and copy the form ID (the code after /f/ in its URL, e.g. xyzabcde)
+                   3) paste it between the quotes below and re-upload index.html
+   Until an ID is pasted, the form keeps using the old FormSubmit route so it never goes dead. */
+const FORMSPREE_ID='';
 const f=document.getElementById('cf'),fs=document.getElementById('fs'),sb=document.getElementById('sb');
 f.addEventListener('submit',async e=>{
   e.preventDefault();sb.disabled=true;fs.style.color='';fs.textContent='Sending...';
+  const useFS=/^[A-Za-z0-9]{6,}$/.test(FORMSPREE_ID);
   try{
-    const res=await fetch('https://formsubmit.co/ajax/bsawlahbalo@gmail.com',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)});
-    const j=await res.json();
-    if(res.ok&&(j.success==='true'||j.success===true)){fs.style.color='#7ee0b0';fs.textContent='Thank you. Your message has been sent.';f.reset();}
+    const url=useFS?'https://formspree.io/f/'+FORMSPREE_ID:'https://formsubmit.co/ajax/bsawlahbalo@gmail.com';
+    const res=await fetch(url,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)});
+    const j=await res.json().catch(()=>({}));
+    if(res.ok&&(useFS||j.success==='true'||j.success===true)){fs.style.color='#7ee0b0';fs.textContent='Thank you. Your message has been sent.';f.reset();}
     else throw new Error();
   }catch(err){fs.style.color='#ffb4a8';fs.textContent='Sorry, that did not send. Please email bsawlahbalo@gmail.com directly.';}
   sb.disabled=false;
