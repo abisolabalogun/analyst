@@ -283,7 +283,7 @@ footer{line-height:1.9}
     <h1>I connect clinical reality, data and delivery to build better health services.</h1>
     <p class="lead">Healthtech business analyst with over five years of frontline healthcare experience. I combine project management and data analytics to turn stakeholder needs into clear requirements, reliable insight and results that teams can act on.</p>
     <ul class="tags"><li>Business analysis</li><li>Project management</li><li>Data analytics</li><li>Healthcare</li></ul>
-    <div class="cta"><a class="btn" href="#projects">View my work</a><a class="btn ghost" href="mailto:bsawlahbalo@gmail.com?subject=Portfolio%20enquiry">Get in touch</a><a class="btn ghost" href="Abisola_Balogun_CV.pdf" data-cv target="_blank" rel="noopener">View CV</a></div>
+    <div class="cta"><a class="btn" href="#projects">View my work</a><a class="btn ghost" href="#contact">Get in touch</a><a class="btn ghost" href="Abisola_Balogun_CV.pdf" data-cv target="_blank" rel="noopener">View CV</a></div>
   </div>
   <div class="portrait">
     <div class="frame">
@@ -939,7 +939,7 @@ function showCase(id,push){
   csBody.innerHTML=p.build();
   csLinks.innerHTML=p.sections.map(s=>`<button type="button" data-t="${s[0]}">${s[1]}</button>`).join('');
   document.getElementById('cs-back2').addEventListener('click',()=>closeCase());
-  document.getElementById('cs-contact').addEventListener('click',()=>{window.location.href='mailto:bsawlahbalo@gmail.com?subject=Portfolio%20enquiry'});
+  document.getElementById('cs-contact').addEventListener('click',()=>{closeCase(true);setTimeout(()=>document.getElementById('contact').scrollIntoView(),30)});
   lastFocus=document.activeElement;
   cs.classList.add('open');cs.setAttribute('aria-hidden','false');cs.scrollTop=0;
   document.body.style.overflow='hidden';pageEls().forEach(e=>e.inert=true);
